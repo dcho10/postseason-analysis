@@ -43,4 +43,4 @@ for year, team in ws_winners.items():
     ws_winners_rs_df.append(combined_df[mask])
 
 winners_df = pd.concat(ws_winners_rs_df, ignore_index = True)
-print(winners_df)
+print("World Series winners:\n", winners_df)
