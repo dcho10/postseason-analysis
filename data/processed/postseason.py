@@ -35,12 +35,11 @@ ws_winners = {
     2026: "MIL"
 }
 
-ws_winners_rs_df = []
+ws_winners_ps_df = []
 
 # Filter for World Series winners only with Boolean masking
 for year, team in ws_winners.items():
     mask = (combined_df["Year"] == year) & (combined_df["Team"] == team)
-    ws_winners_rs_df.append(combined_df[mask])
+    ws_winners_ps_df.append(combined_df[mask])
 
-winners_df = pd.concat(ws_winners_rs_df, ignore_index = True)
-print("World Series winners:\n", winners_df)
+winners_ps_df = pd.concat(ws_winners_ps_df, ignore_index = True)
