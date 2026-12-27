@@ -5,24 +5,24 @@ from pathlib import Path
 # Create postseason database
 postseason = glob.glob("data/raw/postseason/*.csv")
 hitting_df = []
-discipline_df = []
+contact_df = []
 
 # Read each and extract each file's year and respective dataframe
 for file in postseason:
     df = pd.read_csv(file)
-    if Path(file).stem.split("_")[2] == "discipline":
-        discipline_df.append(df)
-    elif Path(file).stem.split("_")[2] == "hitting":
+    if Path(file).stem.split("_")[2] == "hitting":
         hitting_df.append(df)
+    elif Path(file).stem.split("_")[2] == "contact":
+        contact_df.append(df)
     df.insert(0, "Year", Path(file).stem.split("_")[0])
     df["Year"] = df["Year"].astype(int)
 
 # Add respective file's information into appropriate dataframe
 hitting_df = pd.concat(hitting_df, ignore_index = True)
-discipline_df = pd.concat(discipline_df, ignore_index = True)
+contact_df = pd.concat(contact_df, ignore_index = True)
 
 # Combine hitting stats + discipline
-combined_df = pd.merge(hitting_df, discipline_df, on = ["Year", "Team"], how = "outer")
+combined_df = pd.merge(hitting_df, contact_df, on = ["Year", "Team"], how = "outer")
 
 # List of all World Series winners since 2020
 ws_winners = {
